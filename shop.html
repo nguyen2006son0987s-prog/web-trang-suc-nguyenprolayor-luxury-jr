@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng - NguyenProlayor</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <script>
+        tailwind.config = { theme: { extend: { colors: { gold: '#D4AF37', dark: '#1A1A1A', light: '#F5F5F5' }, fontFamily: { sans: ['Montserrat'], serif: ['Playfair Display'] } } } }
+    </script>
+    
+    <style>
+        .active-filter { color: #D4AF37; font-weight: 600; border-right: 2px solid #D4AF37; }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter">NguyenProlayor<span class="text-gold">.</span></a>
+            
+            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wide">
+                <a href="index.html" class="hover:text-gold transition">Trang chủ</a>
+                <a href="shop.html" class="text-gold font-bold transition">Cửa hàng</a>
+                <a href="collection.html" class="hover:text-gold transition">Bộ sưu tập</a>
+                <a href="about.html" class="hover:text-gold transition">Về chúng tôi</a>
+            </div>
+
+            <div class="flex items-center">
+                <button id="search-btn" class="text-xl hover:text-gold mr-6 transition transform hover:scale-110">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="checkout.html" class="relative cursor-pointer hover:text-gold transition group mr-6">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center hidden shadow-sm">0</span>
+                </a>
+                <a id="user-account" href="login.html" class="relative cursor-pointer hover:text-gold transition group" title="Đăng nhập">
+                    <i class="fas fa-user text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-light py-10 text-center">
+        <h1 class="text-3xl font-serif font-bold mb-2">Cửa Hàng</h1>
+        <p class="text-gray-500 text-sm italic">Tinh hoa trang sức Việt</p>
+    </div>
+
+    <section id="collections" class="pt-12 container mx-auto px-6">
+        <div id="col-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section class="py-12 container mx-auto px-6 flex flex-col md:flex-row gap-8 flex-grow">
+        <aside class="w-full md:w-1/5">
+            <h3 class="font-serif font-bold text-lg mb-4 border-b pb-2">Danh Mục</h3>
+            <ul class="space-y-2 text-sm text-gray-600" id="cat-list"></ul>
+        </aside>
+
+        <div class="w-full md:w-4/5">
+            <div class="flex justify-between mb-6">
+                <p class="text-sm text-gray-500" id="result-count">Hiển thị sản phẩm</p>
+                <select class="border p-1 text-sm rounded focus:outline-none focus:border-gold" onchange="sortProducts(this.value)">
+                    <option value="new">Mới nhất</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                </select>
+            </div>
+            <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <footer id="footer" class="bg-[#111] text-white pt-16 pb-8 border-t-4 border-gold relative overflow-hidden mt-auto">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <i class="fas fa-gem absolute -top-10 -left-10 text-[200px]"></i>
+            <i class="fas fa-crown absolute bottom-0 right-0 text-[150px]"></i>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-6">
+                    <a href="#" class="text-3xl font-serif font-bold tracking-tighter block">
+                        NguyenProlayor<span class="text-gold">.</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed text-justify">
+                        Tôn vinh vẻ đẹp Á Đông qua những thiết kế trang sức tinh xảo. Mỗi sản phẩm là một câu chuyện.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Về Chúng Tôi<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="about.html" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Câu chuyện thương hiệu</a></li>
+                        <li><a href="shop.html" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Tuyển dụng</a></li>
+                        <li><a href="#" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Hỗ Trợ<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Hướng dẫn chọn size</a></li>
+                        <li><a href="#" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="hover:text-gold hover:translate-x-2 transition-all block duration-300">Vận chuyển</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Liên Hệ<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 w-6 text-gold"></i><span>Đường số 1 Đội Quyên, Cửa Nam, TP.Vinh</span></li>
+                        <li class="flex items-center"><i class="fas fa-phone-alt w-6 text-gold"></i><span class="text-lg font-bold text-white tracking-wider">090 123 4567</span></li>
+                        <li class="flex items-center"><i class="fas fa-envelope w-6 text-gold"></i><span>support@nguyenprolayor.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-xs mb-4 md:mb-0">&copy; 2026 NguyenProlayor. All rights reserved.</p>
+                <div class="flex space-x-3 text-2xl text-gray-500">
+                    <i class="fab fa-cc-visa hover:text-white transition"></i>
+                    <i class="fab fa-cc-mastercard hover:text-white transition"></i>
+                    <i class="fab fa-cc-paypal hover:text-white transition"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-8 right-8 bg-white border-l-4 border-gold shadow-2xl p-4 transform translate-x-[200%] transition-transform z-50 flex items-center rounded-sm min-w-[300px]">
+        <div class="text-green-500 text-xl mr-3"><i class="fas fa-check-circle"></i></div>
+        <div><h4 class="font-bold text-sm">Thành công!</h4><p class="text-xs text-gray-500 mt-1" id="toast-msg">Đã thêm vào giỏ.</p></div>
+    </div>
+
+    <div id="search-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex flex-col items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+        <button id="close-search" class="absolute top-8 right-8 text-white text-4xl hover:text-gold transition transform hover:rotate-90 duration-300">&times;</button>
+        <h2 class="text-white font-serif text-3xl mb-8 tracking-widest uppercase border-b-2 border-gold pb-2">Tìm Kiếm</h2>
+        <div class="relative w-full max-w-3xl">
+            <input type="text" id="search-input" placeholder="Gõ tên sản phẩm bạn muốn tìm..." 
+               class="w-full bg-transparent border-2 border-gray-500 rounded-full text-white text-xl py-4 px-8 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold placeholder-gray-500 transition-all text-center">
+            <i class="fas fa-search absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+        </div>
+        <div id="search-results" class="w-full max-w-2xl mt-8 max-h-[60vh] overflow-y-auto space-y-4 pr-2"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const shopProducts = [
+            { id: 1, name: "Nhẫn Kim Cương", cat: "ring", price: 15500000, img: "images/nhankc.jpg" },
+            { id: 2, name: "Dây Chuyền Ngọc", cat: "necklace", price: 8200000, img: "images/daychuyen.jpg" },
+            { id: 3, name: "Bông Tai Vàng", cat: "earring", price: 4500000, img: "images/bongtai.jpg" },
+            { id: 4, name: "Lắc Tay Luxury", cat: "bracelet", price: 12800000, img: "images/lactay.jpg" },
+            { id: 5, name: "Nhẫn Cưới Eternal", cat: "ring", price: 18900000, img: "images/nhancuoi.jpg" },
+            { id: 6, name: "Vòng Cổ Ruby", cat: "necklace", price: 22000000, img: "images/daychuyen2.jpg" }
+        ];
+
+        const shopCollections = [
+            { title: "Nhẫn Cao Cấp", img: "images/nhanccap.jpg" },
+            { title: "Dây Chuyền", img: "images/daycdnhan.jpg" },
+            { title: "Bông Tai", img: "images/bongtqru.jpg" }
+        ];
+
+        let currentCat = 'all';
+        let displayList = [...shopProducts];
+
+        function initShop() {
+            const colGrid = document.getElementById('col-grid');
+            if(colGrid) {
+                colGrid.innerHTML = shopCollections.map(c => `
+                    <div class="group relative h-40 overflow-hidden cursor-pointer shadow-sm rounded-sm">
+                        <img src="${c.img}" onerror="this.src='https://placehold.co/600x400?text=Collection'" class="col-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition"></div>
+                        <h3 class="absolute bottom-4 left-4 text-white font-serif font-bold text-lg">${c.title}</h3>
+                    </div>
+                `).join('');
+            }
+
+            const cats = [{id:'all', t:'Tất cả'}, {id:'ring', t:'Nhẫn'}, {id:'necklace', t:'Dây chuyền'}, {id:'earring', t:'Bông tai'}, {id:'bracelet', t:'Lắc tay'}];
+            const catList = document.getElementById('cat-list');
+            if(catList) {
+                catList.innerHTML = cats.map(c => 
+                    `<li class="cursor-pointer hover:text-gold p-2 ${c.id==='all'?'active-filter':''}" onclick="filter('${c.id}', this)">${c.t}</li>`
+                ).join('');
+            }
+            renderShopProducts();
+        }
+
+        function renderShopProducts() {
+            const grid = document.getElementById('grid');
+            if(grid) {
+                grid.innerHTML = displayList.map(p => `
+                    <div class="product-card group relative cursor-pointer">
+                        <div class="overflow-hidden mb-3 bg-gray-100 aspect-[4/5]">
+                            <img src="${p.img}" onerror="this.src='https://placehold.co/400x500?text=SP'" class="product-img w-full h-full object-cover">
+                            <button onclick="addToCart(${p.id})" class="btn-add absolute bottom-4 left-1/2 bg-white text-dark px-4 py-2 text-xs font-bold uppercase hover:bg-gold hover:text-white transition shadow opacity-0 transform translate-y-4 -translate-x-1/2 w-3/4">Thêm</button>
+                        </div>
+                        <h3 class="font-serif font-medium group-hover:text-gold truncate">${p.name}</h3>
+                        <p class="text-gold font-bold text-sm">${formatMoney(p.price)}</p>
+                    </div>
+                `).join('');
+                document.getElementById('result-count').innerText = `Hiển thị ${displayList.length} sản phẩm`;
+            }
+        }
+
+        function filter(id, el) {
+            currentCat = id;
+            displayList = id === 'all' ? shopProducts : shopProducts.filter(p => p.cat === id);
+            document.querySelectorAll('#cat-list li').forEach(e => e.classList.remove('active-filter'));
+            el.classList.add('active-filter');
+            renderShopProducts();
+        }
+
+        function sortProducts(val) {
+            if(val === 'price-asc') displayList.sort((a,b) => a.price - b.price);
+            else displayList.sort((a,b) => a.id - b.id);
+            renderShopProducts();
+        }
+
+        initShop();
+    </script>
+</body>
+</html>

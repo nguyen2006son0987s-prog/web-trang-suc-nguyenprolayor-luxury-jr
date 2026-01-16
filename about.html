@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về Chúng Tôi - NguyenProlayor</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <script>
+        tailwind.config = { theme: { extend: { colors: { gold: '#D4AF37', dark: '#1A1A1A', light: '#F5F5F5' }, fontFamily: { sans: ['Montserrat'], serif: ['Playfair Display'] } } } }
+    </script>
+</head>
+<body class="font-sans text-dark bg-white flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter">NguyenProlayor<span class="text-gold">.</span></a>
+            
+            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase">
+                <a href="index.html" class="hover:text-gold transition">Trang chủ</a>
+                <a href="shop.html" class="hover:text-gold transition">Cửa hàng</a>
+                <a href="collection.html" class="hover:text-gold transition">Bộ sưu tập</a>
+                <a href="about.html" class="text-gold font-bold transition">Về chúng tôi</a>
+            </div>
+
+            <div class="flex items-center">
+                <button id="search-btn" class="text-xl hover:text-gold mr-6 transition transform hover:scale-110">
+                    <i class="fas fa-search"></i>
+                </button>
+
+                <a href="checkout.html" class="relative cursor-pointer hover:text-gold transition group mr-6">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center hidden shadow-sm">0</span>
+                </a>
+
+                <a id="user-account" href="login.html" class="relative cursor-pointer hover:text-gold transition group" title="Đăng nhập">
+                    <i class="fas fa-user text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[50vh] flex items-center justify-center text-center text-white bg-black">
+        <div class="absolute inset-0">
+            <img src="images/chinh.jpg" class="w-full h-full object-cover opacity-60">
+        </div>
+        <div class="relative z-10 px-6 animate-fade-in-up">
+            <p class="uppercase tracking-[0.3em] mb-4 text-sm text-gold font-semibold">Câu chuyện thương hiệu</p>
+            <h1 class="text-5xl md:text-6xl font-serif font-bold">Chế Tác Bằng Đam Mê</h1>
+        </div>
+    </header>
+
+    <section class="py-20 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <img src="images/hontsuc.jpg" class="w-full h-auto shadow-xl rounded-sm">
+            </div>
+            <div class="w-full md:w-1/2">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6">Hơn Cả Trang Sức,<br>Đó Là Nghệ Thuật</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed text-justify">
+                    Tại NguyenProlayor, chúng tôi tin rằng mỗi món trang sức không chỉ là phụ kiện, mà là một tác phẩm nghệ thuật kể lại câu chuyện của riêng bạn. Hơn 20 năm qua, những nghệ nhân của chúng tôi đã miệt mài thổi hồn vào từng viên đá, từng đường nét kim loại.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed text-justify">
+                    Chúng tôi cam kết sử dụng những nguyên liệu ethically sourced (có nguồn gốc đạo đức) và quy trình chế tác thủ công tinh xảo nhất để mang đến vẻ đẹp bền vững với thời gian.
+                </p>
+                <div class="font-serif text-3xl text-gold italic">Nguyen Son</div>
+                <p class="text-xs text-gray-400 mt-1">Founder & CEO</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-dark text-white py-16">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div><h3 class="text-4xl font-serif font-bold text-gold mb-2">20+</h3><p class="text-sm uppercase tracking-widest text-gray-400">Năm Kinh Nghiệm</p></div>
+            <div><h3 class="text-4xl font-serif font-bold text-gold mb-2">5k+</h3><p class="text-sm uppercase tracking-widest text-gray-400">Khách Hàng Hài Lòng</p></div>
+            <div><h3 class="text-4xl font-serif font-bold text-gold mb-2">50+</h3><p class="text-sm uppercase tracking-widest text-gray-400">Giải Thưởng Thiết Kế</p></div>
+            <div><h3 class="text-4xl font-serif font-bold text-gold mb-2">100%</h3><p class="text-sm uppercase tracking-widest text-gray-400">Cam Kết Chất Lượng</p></div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-serif font-bold mb-4">Giá Trị Cốt Lõi</h2>
+                <div class="w-16 h-0.5 bg-gold mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 shadow-sm text-center hover:-translate-y-2 transition duration-300 group">
+                    <i class="fas fa-gem text-4xl text-gold mb-6 group-hover:scale-110 transition duration-300"></i>
+                    <h3 class="font-serif font-bold text-xl mb-4">Tinh Khiết & Tự Nhiên</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Chỉ sử dụng kim cương và đá quý tự nhiên có kiểm định GIA uy tín toàn cầu.</p>
+                </div>
+                <div class="bg-white p-8 shadow-sm text-center hover:-translate-y-2 transition duration-300 group">
+                    <i class="fas fa-hammer text-4xl text-gold mb-6 group-hover:scale-110 transition duration-300"></i>
+                    <h3 class="font-serif font-bold text-xl mb-4">Thủ Công Tinh Xảo</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Mỗi sản phẩm được chế tác thủ công bởi những nghệ nhân kim hoàn hàng đầu Việt Nam.</p>
+                </div>
+                <div class="bg-white p-8 shadow-sm text-center hover:-translate-y-2 transition duration-300 group">
+                    <i class="fas fa-heart text-4xl text-gold mb-6 group-hover:scale-110 transition duration-300"></i>
+                    <h3 class="font-serif font-bold text-xl mb-4">Tận Tâm Phục Vụ</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Dịch vụ bảo hành trọn đời và chăm sóc khách hàng 24/7 với tất cả sự trân trọng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="bg-[#111] text-white pt-16 pb-8 border-t-4 border-gold relative overflow-hidden mt-auto">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+            <i class="fas fa-gem absolute -top-10 -left-10 text-[200px]"></i>
+            <i class="fas fa-crown absolute bottom-0 right-0 text-[150px]"></i>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-6">
+                    <a href="#" class="text-3xl font-serif font-bold tracking-tighter block">
+                        NguyenProlayor<span class="text-gold">.</span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed text-justify">Tôn vinh vẻ đẹp Á Đông qua những thiết kế trang sức tinh xảo.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gold hover:bg-gold hover:text-white transition duration-300 transform hover:-translate-y-1 shadow-lg"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Về Chúng Tôi<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="about.html" class="hover:text-gold transition">Câu chuyện thương hiệu</a></li>
+                        <li><a href="shop.html" class="hover:text-gold transition">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Hỗ Trợ<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-gold transition">Hướng dẫn chọn size</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Chính sách bảo hành</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white text-lg font-serif font-bold mb-6 relative inline-block">Liên Hệ<span class="absolute -bottom-2 left-0 w-12 h-0.5 bg-gold"></span></h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 w-6 text-gold"></i><span>Đường số 1 Đội Quyên, Cửa Nam, TP.Vinh</span></li>
+                        <li class="flex items-center"><i class="fas fa-phone-alt w-6 text-gold"></i><span>090 123 4567</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs">
+                <p>&copy; 2026 NguyenProlayor. All rights reserved.</p>
+                <div class="flex space-x-3 text-2xl">
+                    <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-8 right-8 bg-white border-l-4 border-gold shadow-2xl p-4 transform translate-x-[200%] transition-transform z-50 flex items-center rounded-sm min-w-[300px]">
+        <div class="text-green-500 text-xl mr-3"><i class="fas fa-check-circle"></i></div>
+        <div><h4 class="font-bold text-sm">Thành công!</h4><p class="text-xs text-gray-500 mt-1" id="toast-msg">Đã thêm vào giỏ.</p></div>
+    </div>
+
+    <div id="search-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex flex-col items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+        <button id="close-search" class="absolute top-8 right-8 text-white text-4xl hover:text-gold transition transform hover:rotate-90 duration-300">&times;</button>
+        <h2 class="text-white font-serif text-3xl mb-8 tracking-widest uppercase border-b-2 border-gold pb-2">Tìm Kiếm</h2>
+        <div class="relative w-full max-w-3xl">
+            <input type="text" id="search-input" placeholder="Gõ tên sản phẩm bạn muốn tìm..." class="w-full bg-transparent border-2 border-gray-500 rounded-full text-white text-xl py-4 px-8 focus:outline-none focus:border-gold transition-all text-center">
+        </div>
+        <div id="search-results" class="w-full max-w-2xl mt-8 max-h-[60vh] overflow-y-auto space-y-4"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* css/base.css */
+
+:root {
+    --color-gold: #D4AF37;
+    --color-dark: #1A1A1A;
+    --color-light: #F5F5F5;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-dark);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #b5952f; 
+}
+
+@media (max-width: 768px) {
+    .text-5xl { font-size: 2.5rem; }
+    .text-7xl { font-size: 3.5rem; }
+}
